@@ -1,8 +1,8 @@
-"""Compare decision thresholds using a simple profit function."""
+"Βρισκουμε το καλύτερο threshold για να μετατρέψουμε"
+"τις πιθανότητες σε δυαδικές προβλέψεις. "
 
 import os
 import pickle
-
 import numpy as np
 from sklearn.metrics import f1_score
 

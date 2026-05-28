@@ -1,5 +1,4 @@
 """
-04_classification.py — Model Training & Evaluation
 Εκπαιδεύει LR, RF και XGBoost. Αξιολογεί στο test set. Αποθηκεύει αποτελέσματα.
 """
 

@@ -1,6 +1,6 @@
 """
 01_eda.py — Exploratory Data Analysis
-Τρέξε πρώτο. Εκτυπώνει στατιστικά και αποθηκεύει eda_results στο outputs/results.pkl
+Εκτυπώνει στατιστικά και αποθηκεύει eda_results στο outputs/results.pkl
 """
 
 import pandas as pd

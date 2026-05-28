@@ -1,5 +1,4 @@
 """
-02_preprocessing.py — Data Preprocessing
 Φορτώνει raw data, κάνει encoding/scaling, αποθηκεύει train/test sets στο outputs/artifacts.pkl
 """
 

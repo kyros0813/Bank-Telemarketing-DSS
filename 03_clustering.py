@@ -1,5 +1,4 @@
 """
-03_clustering.py — K-Means Customer Segmentation
 Φορτώνει artifacts.pkl, τρέχει K-Means για K=2..8, αποθηκεύει cluster assignments + profiles
 """
 

@@ -1,4 +1,6 @@
-"""Calculate SHAP feature importance for the final XGBoost model."""
+"""
+Υπολογίζουμε τις SHAP τιμές για το XGBoost στο test set.
+"""
 
 import os
 import pickle
