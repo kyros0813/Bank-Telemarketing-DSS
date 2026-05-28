@@ -1,5 +1,4 @@
 """
-01_eda.py — Exploratory Data Analysis
 Εκτυπώνει στατιστικά και αποθηκεύει eda_results στο outputs/results.pkl
 """
 
@@ -27,7 +26,6 @@ print(f"  NO:  {n_no:,}  ({n_no/len(df)*100:.2f}%)")
 print(f"  Imbalance ratio 1:{ratio}")
 
 #Correlations with target
-#Ελέγχω πρώτα τις βασικές αριθμητικές μεταβλητές για μια γρήγορη αρχική εικόνα.
 num_cols = ["age", "campaign", "pdays", "previous",
             "emp.var.rate", "cons.price.idx", "cons.conf.idx", "euribor3m", "nr.employed"]
 print("\nCorrelation with target:")
@@ -114,7 +112,7 @@ eda_results = {
 }
 
 results_path = os.path.join(OUT_DIR, "results.pkl")
-#Αν υπάρχει ήδη αρχείο αποτελεσμάτων, το ενημερώνω χωρίς να σβήνω τα υπόλοιπα στάδια.
+#Αν υπάρχει ήδη αρχείο αποτελεσμάτων, απλά γίνεται ενημέρωση χωρίς να σβήνω κάτι
 if os.path.exists(results_path):
     with open(results_path, "rb") as f:
         all_results = pickle.load(f)

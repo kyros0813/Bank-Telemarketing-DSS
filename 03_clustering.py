@@ -47,7 +47,6 @@ train_clusters = km4.fit_predict(X_train_cl)
 test_clusters  = km4.predict(X_test_cl)
 
 #Cluster profiles
-#Φορτώνω τα αρχικά δεδομένα μόνο για να βγάλω κατανοητά προφίλ των clusters.
 df_orig = pd.read_csv(DATA_PATH, sep=";")
 idx_train = art["idx_train"]
 idx_test  = art["idx_test"]
@@ -97,8 +96,8 @@ for c in range(4):
     test_cluster_stats[c] = {"n": n_c, "pct": pct, "response_rate": rate}
     print(f"  C{c}: N={n_c:,} ({pct:.1f}%)  Response={rate:.1f}%")
 
-#Save
-#Αποθηκεύω μόνο όσα χρειάζονται τα επόμενα βήματα και η εφαρμογή.
+
+#Save 
 art["kmeans"]        = km4
 art["test_clusters"] = test_clusters
 

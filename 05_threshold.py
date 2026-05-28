@@ -43,7 +43,6 @@ s_default = {
 
 
 #Strategy 2: one global profit-maximizing threshold
-#Εδώ επιλέγω threshold με βάση το επιχειρηματικό κέρδος και όχι το accuracy.
 best_global_t = thresholds[0]
 best_global_profit = None
 for t in thresholds:

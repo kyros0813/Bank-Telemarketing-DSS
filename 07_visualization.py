@@ -37,7 +37,7 @@ except OSError:
 
 C4 = ["#2196F3", "#FF9800", "#4CAF50", "#9C27B0"]   #one colour per cluster
 
-#Εδώ χρησιμοποιώ τα ήδη αποθηκευμένα αποτελέσματα από results/artifacts, χωρίς νέα εκπαίδευση μοντέλου.
+
 #EDA overview
 fig, axes = plt.subplots(2, 2, figsize=(14, 10))
 fig.suptitle("Exploratory Data Analysis", fontsize=16, fontweight="bold")
@@ -344,7 +344,6 @@ print("[OK] 08_shap_global.png")
 
 
 #SHAP — per-cluster top-5
-
 per_cluster = shap_r["per_cluster_top5"]
 cluster_ids = sorted(per_cluster.keys())
 

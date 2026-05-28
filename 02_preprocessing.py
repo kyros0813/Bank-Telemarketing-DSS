@@ -24,7 +24,7 @@ edu_order = [
     "illiterate", "basic.4y", "basic.6y", "basic.9y",
     "high.school", "professional.course", "university.degree", "unknown"
 ]
-#Κρατάω σταθερή τη σειρά κωδικοποίησης του education για να είναι συνεπή εκπαίδευση και εφαρμογή.
+#Σταθερή τη σειρά κωδικοποίησης του education για να είναι συνεπή εκπαίδευση και εφαρμογή.
 edu_map = {}
 for i in range(len(edu_order)):
     edu_map[edu_order[i]] = i

@@ -109,7 +109,6 @@ except FileNotFoundError:
 all_results["classification"] = classification_results
 all_results["decision_model"] = decision_model
 
-#Στο results.pkl κρατάω μόνο τα απαραίτητα για ανάλυση και γραφήματα.
 with open(RES_PATH, "wb") as f:
     pickle.dump(all_results, f)
 
