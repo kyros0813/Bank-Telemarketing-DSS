@@ -1,9 +1,8 @@
 # Bank Telemarketing DSS
 
-Πτυχιακή εργασία για την ανάπτυξη ενός απλού Συστήματος Υποστήριξης
-Αποφάσεων (DSS) για τηλεφωνικές τραπεζικές καμπάνιες.
+A dissertation project developing a simple Decision Support System (DSS) for bank telemarketing campaigns.
 
-## Δομή project
+## Project structure
 
 ```text
 project/
@@ -24,40 +23,40 @@ project/
 └── app.py
 ```
 
-## Βήματα ανάλυσης
+## Analysis workflow
 
-1. `01_eda.py`: βασική διερευνητική ανάλυση.
-2. `02_preprocessing.py`: αφαίρεση `duration`, encoding, scaling και train/test split.
-3. `03_clustering.py`: K-Means clustering και επιλογή K=4 για customer segments.
-4. `04_classification.py`: σύγκριση Logistic Regression, Random Forest και XGBoost.
-5. `05_threshold.py`: βελτιστοποίηση decision thresholds με βάση το αναμενόμενο κέρδος.
-6. `06_shap.py`: ερμηνεία του τελικού μοντέλου με SHAP values.
-7. `07_visualization.py`: δημιουργία των βασικών γραφημάτων.
+1. `01_eda.py`: basic exploratory data analysis.
+2. `02_preprocessing.py`: removal of `duration`, encoding, scaling and train/test splitting.
+3. `03_clustering.py`: K-Means clustering with K=4 selected for customer segmentation.
+4. `04_classification.py`: comparison of Logistic Regression, Random Forest and XGBoost.
+5. `05_threshold.py`: decision threshold optimization based on expected profit.
+6. `06_shap.py`: interpretation of the final model using SHAP values.
+7. `07_visualization.py`: generation of the main charts.
 
-## Εγκατάσταση
+## Installation
 
-Με conda:
+Using conda:
 
 ```bash
 conda env create -f environment.yml
 conda activate dss_project
 ```
 
-Εναλλακτικά με pip:
+Alternatively, using pip:
 
 ```bash
 pip install pandas numpy scikit-learn xgboost streamlit matplotlib
 ```
 
-## Εκτέλεση
+## Running the project
 
-Για ολόκληρη τη ροή:
+To run the complete workflow:
 
 ```bash
 python run_all.py
 ```
 
-Για εκτέλεση βήμα-βήμα:
+To run each step individually:
 
 ```bash
 python 01_eda.py
@@ -69,14 +68,14 @@ python 06_shap.py
 python 07_visualization.py
 ```
 
-Για την εφαρμογή DSS:
+To launch the DSS application:
 
 ```bash
 streamlit run app.py
 ```
 
-## Σημειώσεις
+## Notes
 
-- Το `duration` αφαιρείται γιατί δεν είναι διαθέσιμο πριν γίνει η κλήση και μπορεί να οδηγήσει σε data leakage.
-- Το XGBoost χρησιμοποιείται ως τελικό decision model, ώστε να συνδέεται καθαρά με το SHAP analysis.
-- Το `outputs/artifacts.pkl` λειτουργεί ως απλό model bundle για την εφαρμογή. Περιέχει το μοντέλο, τον scaler, το K-Means και τα thresholds.
+- `duration` is removed because it is not available before a call takes place and may introduce data leakage.
+- XGBoost is used as the final decision model to maintain a clear connection with the SHAP analysis.
+- `outputs/artifacts.pkl` serves as a simple model bundle for the application. It contains the model, scaler, K-Means model and decision thresholds.
