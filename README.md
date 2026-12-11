@@ -41,6 +41,12 @@ SHAP values for the XGBoost model show that the macro-economic context (`nr.empl
 |---|---|
 | ![SHAP global](outputs/figures/08_shap_global.png) | ![SHAP per cluster](outputs/figures/09_shap_per_cluster.png) |
 
+### DSS application
+
+The Streamlit app takes a client's profile, campaign details and macro-economic indicators. It returns the subscription probability, the client's segment and that segment's profit-optimal threshold, plus a call / don't call decision.
+
+![DSS application](outputs/screenshots/dss_app.png)
+
 ## Project structure
 
 ```text
