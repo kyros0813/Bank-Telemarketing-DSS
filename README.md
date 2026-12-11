@@ -2,6 +2,45 @@
 
 A dissertation project developing a simple Decision Support System (DSS) for bank telemarketing campaigns.
 
+## Results overview
+
+### Exploratory data analysis
+
+The dataset has 41,188 calls and is strongly imbalanced: only 11.3% of clients subscribed. Response rates vary a lot by month and are much higher for clients whose previous campaign was a success (65.1%). The macro-economic indicators (`nr.employed`, `euribor3m`, `emp.var.rate`) have the strongest correlation with the target.
+
+![Exploratory data analysis](outputs/figures/01_eda.png)
+
+### Customer segmentation (K-Means)
+
+K-Means was evaluated for K=2..8 with Silhouette, Davies-Bouldin and Calinski-Harabasz scores. K=4 was chosen because it gives interpretable segments. Response rates per segment range from 4.8% (C0) to 26.5% (C3, the segment with the most previous successes).
+
+![Clustering metrics](outputs/figures/02_clustering_metrics.png)
+![Cluster profiles](outputs/figures/03_cluster_profiles.png)
+
+### Classification models
+
+Logistic Regression, Random Forest and XGBoost reach similar performance (test ROC-AUC 0.80–0.81, PR-AUC 0.46–0.49).
+
+![Model comparison](outputs/figures/04_model_comparison.png)
+
+| ROC curves | Confusion matrices (t = 0.50) |
+|---|---|
+| ![ROC curves](outputs/figures/05_roc_curves.png) | ![Confusion matrices](outputs/figures/06_confusion_matrices.png) |
+
+### Profit-based threshold optimization
+
+The default threshold (0.50) is replaced by thresholds chosen to maximize expected net profit. Per-cluster thresholds give the highest net profit (€36,334 compared with €28,575 at t=0.50), at the cost of more calls.
+
+![Threshold strategies](outputs/figures/07_threshold_strategies.png)
+
+### Model interpretation (SHAP)
+
+SHAP values for the XGBoost model show that the macro-economic context (`nr.employed`, `emp.var.rate`, `euribor3m`) and the contact channel drive the predictions, both globally and within each segment.
+
+| Global importance | Per cluster |
+|---|---|
+| ![SHAP global](outputs/figures/08_shap_global.png) | ![SHAP per cluster](outputs/figures/09_shap_per_cluster.png) |
+
 ## Project structure
 
 ```text
